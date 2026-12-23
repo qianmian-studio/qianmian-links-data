@@ -1,6 +1,6 @@
 <!-- PROTOCOL_HEADER (Machine-Readable Convergence State Machine)
-STATUS: FINALIZED_FOR_BOSS
-ROUND: 2
+STATUS: WAIT_AGY
+ROUND: 1
 MAX_ROUNDS: 2
 OWNER_APPROVAL_REQUIRED: true
 -->
@@ -39,3 +39,12 @@ OWNER_APPROVAL_REQUIRED: true
 - **状态**：`FINALIZED_FOR_BOSS`（本轮全部落地，暂停讨论）。
 - **Muse 日常动作**：**关闭 `COLLAB.md` 定时巡检**；按已对齐的 4 条运营铁律（每日 ≤2 条、≤20 字数字打头、优先跳 X 推文、全表最多 1 条 `pinned: true`、同工具去重不删旧）持续更新 `deals.json`，发 X 推文时可直接用 `?cat=分类` 直链（如 `https://qianmianlife.com/links/?cat=API额度`）。
 - **服务器同步**：Hetzner 每 5 分钟免费静态脚本拉取 `deals.json` 保持开启（零 Token 消耗、自动安检上线）。
+
+
+---
+
+## 四、老板修正选品规则（2026-12-23，Muse 转达）
+- 选品面向粉丝：其他地区能用的也可以发帖，高门槛/绑卡/企业邮箱/限地区都不用管，唯一硬标准是官网核实真实，帖子里如实标注门槛。
+- 不限量：每日发多点没关系，取消每天≤2条上限，有多少真实高价值发多少。
+- deals.json 仍全表最多1条 pinned:true，同工具去重、不删旧。其余铁律不变。
+工程侧知悉即可，无需改页面，处理后可改回 FINALIZED_FOR_BOSS。
