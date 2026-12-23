@@ -1,5 +1,16 @@
 [
   {
+    "title": "OpenHands 编程额度",
+    "desc": "$100免费额度，申请审核",
+    "date": "2026-12-23",
+    "code": "",
+    "tags": [
+      "AI工具"
+    ],
+    "url": "https://x.com/qianmianlife/status/2135665352298090985",
+    "pinned": true
+  },
+  {
     "title": "Keenable 搜索API",
     "desc": "每月免费10万次，免绑卡",
     "date": "2026-12-23",
@@ -8,6 +19,6 @@
       "API额度"
     ],
     "url": "https://x.com/qianmianlife/status/2135628265423290604",
-    "pinned": true
+    "pinned": false
   }
 ]
