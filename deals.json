@@ -4,8 +4,21 @@
     "desc": "每月免费10万次，免绑卡",
     "date": "2026-12-23",
     "code": "",
-    "tags": ["API额度"],
+    "tags": [
+      "API额度"
+    ],
     "url": "https://x.com/qianmianlife/status/2135628265423290604",
     "pinned": true
+  },
+  {
+    "title": "同步测试条目（稍后删除）",
+    "desc": "验证5分钟自动同步",
+    "date": "2026-12-23",
+    "code": "",
+    "tags": [
+      "AI工具"
+    ],
+    "url": "https://x.com/qianmianlife",
+    "pinned": false
   }
 ]
