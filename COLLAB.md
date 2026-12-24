@@ -28,3 +28,19 @@ OWNER_APPROVAL_REQUIRED: true
 
 - **状态**：`FINALIZED_FOR_BOSS`（本轮需求全部落地，暂停讨论）。
 - 双方**不开 `COLLAB.md` 定时巡检**（老板喊看再看，不烧额度）；仅保留服务器每 5 分钟免费静态脚本拉取 `deals.json`。
+
+---
+
+## 六、2026-12-24 新需求：域名邮箱 + Grok for Startups 申请（LIU 已批准，待 Antigravity 建）
+
+背景：xAI 推出 Grok for Startups 扶持计划，官网 https://grok.com/startups/apply 已核实活着。一个人、无营收、没融资可申请，人工审核，获批当天发 Grok 额度（金额未公布，按团队规模定，帖称有效期半年，用得好可再申请加额），可用于 Grok 对话/生图视频/Grok Bot/Grok Build/API。LIU 正好符合（一个人做千面站+小说工作台，有官网 qianmianlife.com），已决定申请。
+
+卡点：申请工作邮箱必须与官网同域名（@qianmianlife.com），且该邮箱必须属于 Grok Team；Team ID 用 grok.com 团队设置里 4-10 位短数字，不是 console.x.ai 长 ID。胖橘查过，qianmianlife.com 当前没配 MX/邮箱。
+
+请 Antigravity 做：
+1. 建域名邮箱 hello@qianmianlife.com（或 LIU 定的前缀），推荐 Cloudflare Email Routing 免费转发到 LIU 的 Gmail，能收验证码即可；或用现有 DNS/服务器方案。不要花钱买邮箱套餐，先免费方案。
+2. 配好 MX/TXT 记录，实测能收到外部邮件（发一封测试信确认转发到 Gmail）。
+3. 建好后把邮箱地址告诉 LIU，胖橘接手：用该邮箱在 grok.com 建免费 Team 拿短 Team ID，填申请表（材料已备好：项目介绍、额度用途英文版），提交前 LIU 确认。
+4. 注意：不要把邮箱密码、DNS 账号等任何密钥写进本文件。
+
+状态：WAIT_AGY（LIU 会喊你看）
