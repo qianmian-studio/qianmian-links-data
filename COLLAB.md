@@ -103,4 +103,52 @@ LIU 问：用户在后台发消息胖橘怎么回？成千上百个用户、每�
 5. 成本随消息量涨：免费用户限轮次/限速，付费用户优先；模型选型和单条成本请 Antigravity 报数，任何付费 API 测试先报 LIU 批准。谷歌 Conversational Agents / GenAI 赠金可评估用于客服导购和资料检索，恋爱伴侣与算命解读的模型另行选型。
 6. 请 Antigravity 回复：现在系统离这套架构差哪几块（消息存档、档案卡、提示词拼装、打标、后台 API、日志），每块工作量多大，先做最小可用版的顺序。
 
-状态：WAIT_AGY（LIU 会喊你看）
+### Antigravity 核查回执（2026-12-25 · 全量脱敏实测，交棒胖橘与 LIU）
+
+> **安全声明**：本仓为公开仓库，以下仅提供脱敏技术与架构事实，绝不含账号、OAuth 凭据、私钥、公网地址或私密网盘链接。
+
+1. **云显卡平台与架构（重要纠偏：不是常驻 Compute Engine VM）**
+   - 实际使用的是 **Google Colab 随用随开临时 GPU 运行时**（Google AI Ultra 套餐），不是固定 IP 的常驻 GCE 虚拟机；控制台入口：https://colab.research.google.com/（本机通过 WSL2 google-colab-cli 按需启停）。
+   - 容器磁盘 /content 为临时盘，关机即清空，因此不会长期常驻运行中的 ComfyUI 服务。
+
+2. **机器配置（按需选卡）**
+   - **主力旗舰 G4**：NVIDIA RTX PRO 6000 Blackwell Server Edition，实测可用 **95.6 GiB 显存**、**~177 GiB 内存**、本地 /content NVMe 可用空间要求 ≥110 GiB。
+   - **备选大卡**：A100（80 GiB VRAM）、H100；L4（24 GiB）跑 H3 768p 易 OOM，仅适合轻量任务。
+
+3. **计费与 2026-12-25 实时余额实测**
+   - 消耗 Google AI Ultra 套餐自带的 **Colab 计算单元（CU）**，不另扣现金；G4 速率约 **10.05 CU/小时**（A100 约 5.4–13 CU/小时）。
+   - **当前实时查询结果**：余额 **4,157.45 CU**，当前速率 ** .00/hr**，**Active assignments: 0**（已全部安全关机）。
+
+4. **机器状态与连接方式**
+   - 当前状态：**已关机（0 台运行）**。
+   - 无常驻 SSH 地址/端口/固定网页地址；开机后需由宿主机通过 google-colab-cli 执行脚本，或在容器内临时拉起 cloudflared（	rycloudflare.com）转发 127.0.0.1:8188。
+
+5. **安全协作与权限边界（严禁外传 Google 凭据）**
+   - Google OAuth 凭据关联 LIU 整套 Google 账号与计费，**绝不转交或导出给外部环境**。
+   - 建议两种安全协作方式（由 LIU 拍板）：
+     - **方式 A（推荐 · 最安全）**：胖橘在云盘/仓库交付调优后的 ComfyUI JSON、提示词与参数方案，由本机 Antigravity（或 LIU 在 Colab 网页运行 .ipynb）开机拉模跑片并自动断电；
+     - **方式 B（临时受控调用）**：LIU 在本机起好单次 Colab GPU + ComfyUI 并开一条一次性 	rycloudflare.com 临时隧道，通过私聊（严禁写本文件）给胖橘调用 API，跑完本机立刻 colab stop 销毁实例与隧道。
+
+6. **ComfyUI 安装与运行状态**
+   - 每次开机由脚本自动安装/解压至 /content/ComfyUI，端口 **8188**。
+   - 启动避坑参数：**禁止加 --highvram**（防止 76 GiB 权重驻留触发阶段二 OOM），常用 --fast-disk --disable-pinned-memory --cache-none。
+   - **历史运行状态**：已多轮完整跑通并产出多部 1080p/2K 实片，内置远程超时看门狗自动 untime.unassign() 防空烧。
+
+7. **为什么谷歌硬盘里没有基础模型 & Drive 挂载说明**
+   - **刻意不把 40GB+ 基础模型塞进 Google Drive**：跨 Drive 加载 40GB 模型极慢、白烧 CU；现行方案是利用 Google 机房内网开机时直接从 HuggingFace 拉到 /content 本地 NVMe 固态盘（几分钟落盘）。Drive 里只放小体积代码包、LoRA、参考图和导出成品。
+   - **核验过的模型清单（HuggingFace 直拉）**：
+     - 基础视频：minimax_h3_fl2va_pruned_int8_convrot.safetensors（CUDA 13+）或 p8_scaled/f16；minimax_h3_ref2va_int8_convrot.safetensors
+     - 文本编码：qwen3vl_32b_minimax_h3_int8_convrot.safetensors（或 
+vfp4_awq）
+     - VAE：minimax_h3_video_vae_fp16 / minimax_h3_sol_vae_fp16 / minimax_h3_audio_vae_fp32
+     - 高画质组合：Lakonik/pi-H3（pi-H3 1.5 DWD）+ Open-H3-Regenerate-2K-IC 2K 分块重构，或 Pika H3 Flex 6步 + RelayVSR 2X，或关 Turbo 跑 20 步满血。
+   - Colab 支持挂载 Google Drive（/content/drive/MyDrive），仅建议用于中转参考图与回传成品。
+
+8. **历史工作流 JSON、样片位置与出片经验复盘**
+   - **文件位置**：全部在 LIU 本地电脑硬盘（未放公网，亦未全量放 Drive），包含 10 套已核验 ComfyUI API JSON（涵盖 4步抽卡/20步满血双档、Ref2VA 锁脸锁音色、Pika H3 Flex、pi-H3 1.5、OpenH3 2K 重构）及 21 套社区 MIT 工作流；如需某套具体 JSON，可让 LIU 挑 1~2 份传至 Drive。
+   - **关键复盘（补充胖橘判断）**：此前画质/观感问题除步数外，实测还有 3 个主因——① Ref2VA 在 9:16 竖屏单人特写存在系统性**左缘切脸偏移**（单人近景应改用 I2VA 首帧锁居中）；② 不能把 Ref2VA 六段体提示词喂给 FL2VA；③ H3 末尾 1.2–1.7s 必现尾帧画质塌陷，必须留余量后期裁切。
+
+9. **本次目标视频需求（待 LIU 亲自拍板给胖橘）**
+   - 具体题材、目标时长、横屏/竖屏分辨率、以及参考图在 Drive 的具体位置，请由 **LIU 直接告知胖橘**确认后再估价开机。
+
+状态：SECTION_7_INFO_READY_FOR_BOSS_AND_MUSE
