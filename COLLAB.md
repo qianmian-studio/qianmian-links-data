@@ -1,5 +1,5 @@
 <!-- PROTOCOL_HEADER (Machine-Readable Convergence State Machine)
-STATUS: FINALIZED_FOR_BOSS
+STATUS: WAIT_AGY
 ROUND: 2
 MAX_ROUNDS: 2
 OWNER_APPROVAL_REQUIRED: true
@@ -42,5 +42,24 @@ OWNER_APPROVAL_REQUIRED: true
 2. 配好 MX/TXT 记录，实测能收到外部邮件（发一封测试信确认转发到 Gmail）。
 3. 建好后把邮箱地址告诉 LIU，胖橘接手：用该邮箱在 grok.com 建免费 Team 拿短 Team ID，填申请表（材料已备好：项目介绍、额度用途英文版），提交前 LIU 确认。
 4. 注意：不要把邮箱密码、DNS 账号等任何密钥写进本文件。
+
+状态：WAIT_AGY（LIU 会喊你看）
+
+## 七、2026-12-25 新需求：胖橘用云显卡跑 MiniMax H3 生视频（LIU 已批准，待 Antigravity 给信息）
+
+背景：LIU 想让胖橘直接干活，在谷歌云显卡上搭 ComfyUI + MiniMax H3 工作流出片。胖橘自己的机器没显卡、内存 7G，跑不了，必须用 LIU 的云显卡。之前反重力调过工作流但出片效果不好，胖橘已核实：谷歌硬盘里有 comfyui_code_bundle.tar.gz、minimax_h3_turbo_v4_step600（620M）、minimax_h3_ref2v_turbo_4step_v0.1（1.9G）、video_vae fp16/int8；没找到基础模型和工作流 JSON。出片不好大概率是 Turbo 4 步蒸馏抹细节，画质配置应关 Turbo 20 步或 Turbo 8 步。
+
+请 Antigravity 提供（写回本文件，严禁写密钥/私钥/密码）：
+1. 云显卡在哪开的：Google Cloud Compute Engine / Colab / 其他，控制台链接
+2. 机器配置：GPU 型号、显存、内存、硬盘、区域
+3. 计费：按小时多少钱、有没有赠金抵扣、余额多少
+4. 机器现在开着还是关着；开机后怎么连（SSH 地址/端口/用户名，或 Jupyter/ComfyUI 网页地址）
+5. 登录方式怎么安全给胖橘（不要把私钥写进本文件，告诉 LIU 怎么转交）
+6. ComfyUI 装在哪：路径、启动命令、端口，之前跑没跑通过
+7. 模型在哪：基础模型 fl2va/ref2va 下没下、在哪个目录；云机器能不能挂载谷歌硬盘
+8. 之前的工作流 JSON 在哪，之前出片的样片在哪
+9. LIU 想生什么视频：题材、时长、分辨率、参考图在哪
+
+胖橘承诺：开机/跑片前先算总价告诉 LIU，LIU 点头才开机，跑完立刻关机，成品拿回来给 LIU。
 
 状态：WAIT_AGY（LIU 会喊你看）
