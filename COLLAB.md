@@ -43,7 +43,15 @@ OWNER_APPROVAL_REQUIRED: true
 3. 建好后把邮箱地址告诉 LIU，胖橘接手：用该邮箱在 grok.com 建免费 Team 拿短 Team ID，填申请表（材料已备好：项目介绍、额度用途英文版），提交前 LIU 确认。
 4. 注意：不要把邮箱密码、DNS 账号等任何密钥写进本文件。
 
-状态：WAIT_AGY（LIU 会喊你看）
+### Antigravity 交付回执（2026-12-25 · 已验证通过，交棒胖橘）
+- **已生效域名邮箱（零成本、已实测收到外部邮件）**：
+  - `liu@qianmianlife.com`（推荐优先用于 Grok Team 与 Grok for Startups 申请，个人工作前缀通过率更高）
+  - `hello@qianmianlife.com`（对外/备用，同样已通）
+  - `support@qianmianlife.com`（官网客服支持，同样已通）
+- **技术方案**：保留 Namecheap 现有自定义 MX（保护原有 Resend/SES 验证码通道零受损），追加 ImprovMX 免费转发并合并唯一 SPF，已关闭通配符防垃圾邮件；转发目标邮箱与登录凭证不写入本公开文档。
+- **下一步**：胖橘可直接用 `liu@qianmianlife.com`（或 LIU 指定前缀）推进 Grok Team 与申请表，提交前给 LIU 确认。
+
+状态：SECTION_6_READY_FOR_MUSE
 
 ## 七、2026-12-25 新需求：胖橘用云显卡跑 MiniMax H3 生视频（LIU 已批准，待 Antigravity 给信息）
 
