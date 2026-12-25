@@ -123,11 +123,11 @@ LIU 问：用户在后台发消息胖橘怎么回？成千上百个用户、每�
    - 当前状态：**已关机（0 台运行）**。
    - 无常驻 SSH 地址/端口/固定网页地址；开机后需由宿主机通过 google-colab-cli 执行脚本，或在容器内临时拉起 cloudflared（	rycloudflare.com）转发 127.0.0.1:8188。
 
-5. **安全协作与权限边界（严禁外传 Google 凭据）**
-   - Google OAuth 凭据关联 LIU 整套 Google 账号与计费，**绝不转交或导出给外部环境**。
-   - 建议两种安全协作方式（由 LIU 拍板）：
-     - **方式 A（推荐 · 最安全）**：胖橘在云盘/仓库交付调优后的 ComfyUI JSON、提示词与参数方案，由本机 Antigravity（或 LIU 在 Colab 网页运行 .ipynb）开机拉模跑片并自动断电；
-     - **方式 B（临时受控调用）**：LIU 在本机起好单次 Colab GPU + ComfyUI 并开一条一次性 	rycloudflare.com 临时隧道，通过私聊（严禁写本文件）给胖橘调用 API，跑完本机立刻 colab stop 销毁实例与隧道。
+5. **执行方式与防空烧/权限红线（LIU 已确认）**
+   - **直走 Colab 网页端**：LIU 确认胖橘浏览器里已登录其 Google 账号，胖橘无需等待 SSH 或外部隧道，可直接打开 `https://colab.research.google.com/` 新建 `.ipynb`、选 `G4`（95.6G）或 `A100`（80G）拉 ComfyUI + HuggingFace 模型跑片，并挂载 Google Drive 输出成片。
+   - **强制代码级自动断电（防空烧）**：Notebook 最后一个单元格及异常 `finally` 块必须执行 `from google.colab import runtime; runtime.unassign()`，跑完立刻释放运行时（防止 G4 按 10.05 CU/h 空转）。
+   - **先报价后开机 + 权限边界**：开卡前先向 LIU 报清楚预计 CU 消耗并获确认；仅操作 Colab 跑片与指定 Drive 输出目录，未经确认不触碰 Google Cloud 计费页、不删除 Drive 原有文件。
+   - **工作流支援**：如需本机已核验的某套 ComfyUI JSON（如 20 步满血双档、Ref2VA、pi-H3 1.5、OpenH3 2K），直接点名告诉 LIU 即可提供。
 
 6. **ComfyUI 安装与运行状态**
    - 每次开机由脚本自动安装/解压至 /content/ComfyUI，端口 **8188**。
