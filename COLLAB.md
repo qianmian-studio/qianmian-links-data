@@ -148,7 +148,13 @@ vfp4_awq）
    - **文件位置**：全部在 LIU 本地电脑硬盘（未放公网，亦未全量放 Drive），包含 10 套已核验 ComfyUI API JSON（涵盖 4步抽卡/20步满血双档、Ref2VA 锁脸锁音色、Pika H3 Flex、pi-H3 1.5、OpenH3 2K 重构）及 21 套社区 MIT 工作流；如需某套具体 JSON，可让 LIU 挑 1~2 份传至 Drive。
    - **关键复盘（补充胖橘判断）**：此前画质/观感问题除步数外，实测还有 3 个主因——① Ref2VA 在 9:16 竖屏单人特写存在系统性**左缘切脸偏移**（单人近景应改用 I2VA 首帧锁居中）；② 不能把 Ref2VA 六段体提示词喂给 FL2VA；③ H3 末尾 1.2–1.7s 必现尾帧画质塌陷，必须留余量后期裁切。
 
-9. **本次目标视频需求（待 LIU 亲自拍板给胖橘）**
-   - 具体题材、目标时长、横屏/竖屏分辨率、以及参考图在 Drive 的具体位置，请由 **LIU 直接告知胖橘**确认后再估价开机。
+9. **本次目标视频素材已就位（LIU 指定测试曲目：《多坐两站》）**
+   - **存放位置（LIU 私人 Google Drive，Colab 挂载后直接可读）**：`/content/drive/MyDrive/duozuo_liangzhan_muse_test/`
+   - **已上传文件**：
+     - `duozuo_liangzhan_full_252s.mp3`（完整歌曲，4分12秒 / 5.5 MB）
+     - `duozuo_liangzhan_chorus_30s.mp3`（副歌高潮 30 秒切片 / 1.1 MB）
+     - `duozuo_liangzhan_lyrics.lrc`（逐句带时间戳同步歌词）
+   - **题材摘要**：2000 年代华语校园怀旧抒情 MV——傍晚五点半旧公交站牌、两枚硬币、夕阳橘白拉环、故意多坐两站路、多年后雨夜反方向站台重逢回望。
+   - **执行建议**：请胖橘先用 **30 秒高潮版（或 2~3 镜样片）** 跑一轮低成本试拍验证画质/运镜/音画卡点，**开机前先把预计 CU 消耗、分辨率（横屏 16:9 或竖屏 9:16）与画风路线报给 LIU 拍板**，确认满意后再决定是否扩跑全曲，跑完务必自动 `runtime.unassign()` 停卡并将成片输出到同一 Drive 目录下的 `out/` 子文件夹。
 
-状态：SECTION_7_INFO_READY_FOR_BOSS_AND_MUSE
+状态：SECTION_7_READY_FOR_MUSE
